@@ -10,7 +10,7 @@
 		<AssemblyName>SafeSearchApp</AssemblyName>
 		<RootNamespace>SafeSearch</RootNamespace>
 		<PackageProjectUrl>https://technitium.com/dns/</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/TechnitiumSoftware/DnsServer</RepositoryUrl>
+		<RepositoryUrl>https://github.com/lennysh/technitium-apps</RepositoryUrl>
 		<Description>Enforces Safe Search for search engines (Google, Bing, YouTube, DuckDuckGo, Yandex, Ecosia, Pixabay) based on client groups. Supports creating groups based on client's IP address or subnet to enforce different Safe Search settings for each group. Includes support for YouTube mobile apps (m.youtube.com, youtubei.googleapis.com, youtube.googleapis.com) as recommended in the Technitium blog.</Description>
 		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
 		<OutputType>Library</OutputType>

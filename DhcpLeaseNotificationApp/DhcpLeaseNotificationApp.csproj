@@ -10,7 +10,7 @@
 		<AssemblyName>DhcpLeaseNotificationApp</AssemblyName>
 		<RootNamespace>DhcpLeaseNotification</RootNamespace>
 		<PackageProjectUrl>https://technitium.com/dns/</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/TechnitiumSoftware/DnsServer</RepositoryUrl>
+		<RepositoryUrl>https://github.com/lennysh/technitium-apps</RepositoryUrl>
 		<Description>Notifies when a new dynamic DHCP lease has been created. Supports multiple notification platforms (currently SMTP) with per-scope configuration.</Description>
 		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
 		<OutputType>Library</OutputType>

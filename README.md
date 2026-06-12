@@ -1,5 +1,7 @@
 # Lenny Shirley's Technitium DNS Apps
 
+**Repository:** [github.com/lennysh/technitium-apps](https://github.com/lennysh/technitium-apps)
+
 Community-built [Technitium DNS Server](https://technitium.com/dns/) apps for blocking, safe search, and DHCP notifications. Each app is a .NET library loaded by the DNS server at runtime.
 
 These apps are maintained separately from the official Technitium app store. You build them from source against your own checkouts of [DnsServer](https://github.com/TechnitiumSoftware/DnsServer) and [TechnitiumLibrary](https://github.com/TechnitiumSoftware/TechnitiumLibrary).
@@ -38,7 +40,7 @@ mkdir technitium && cd technitium
 
 git clone https://github.com/TechnitiumSoftware/DnsServer.git
 git clone https://github.com/TechnitiumSoftware/TechnitiumLibrary.git
-git clone https://github.com/lennysh/lennysh-technitium-apps.git   # adjust URL to your fork
+git clone https://github.com/lennysh/technitium-apps.git
 ```
 
 Expected layout:
@@ -47,13 +49,13 @@ Expected layout:
 technitium/
   DnsServer/
   TechnitiumLibrary/
-  lennysh-technitium-apps/    ← this repo
+  technitium-apps/    ← this repo
 ```
 
 Build everything and create install zips:
 
 ```bash
-cd lennysh-technitium-apps/scripts
+cd technitium-apps/scripts
 chmod +x *.sh
 ./release-all.sh
 ```

@@ -10,7 +10,7 @@
 		<AssemblyName>BlockedServicesApp</AssemblyName>
 		<RootNamespace>BlockedServices</RootNamespace>
 		<PackageProjectUrl>https://technitium.com/dns/</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/TechnitiumSoftware/DnsServer</RepositoryUrl>
+		<RepositoryUrl>https://github.com/lennysh/technitium-apps</RepositoryUrl>
 		<Description>Blocks domain names based on AdGuardHome blocked services. Supports enabling/disabling individual services from the AdGuard Hostlists Registry.</Description>
 		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
 		<OutputType>Library</OutputType>
