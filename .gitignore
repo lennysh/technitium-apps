@@ -1,0 +1,8 @@
+scripts/local.env
+**/bin/
+**/obj/
+*.zip
+.DS_Store
+*.user
+*.suo
+.vs/

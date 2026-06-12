@@ -1,0 +1,27 @@
+<Project>
+	<!--
+	  Resolves sibling checkouts of DnsServer and TechnitiumLibrary.
+	  Matches auto-detection in scripts/config.sh.
+	-->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<_RepoRoot>$(MSBuildThisFileDirectory)</_RepoRoot>
+		<_DnsServerDnsServer>$([System.IO.Path]::GetFullPath('$(_RepoRoot)../DnsServer'))</_DnsServerDnsServer>
+		<_DnsServerFork>$([System.IO.Path]::GetFullPath('$(_RepoRoot)../TechnitiumDnsServer-fork'))</_DnsServerFork>
+		<_DnsServerAlt>$([System.IO.Path]::GetFullPath('$(_RepoRoot)../TechnitiumDnsServer'))</_DnsServerAlt>
+		<TechnitiumLibraryRoot>$([System.IO.Path]::GetFullPath('$(_RepoRoot)../TechnitiumLibrary'))</TechnitiumLibraryRoot>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="Exists('$(_DnsServerDnsServer)/DnsServerCore.ApplicationCommon/DnsServerCore.ApplicationCommon.csproj')">
+		<TechnitiumDnsServerRoot>$(_DnsServerDnsServer)</TechnitiumDnsServerRoot>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(TechnitiumDnsServerRoot)' == '' AND Exists('$(_DnsServerFork)/DnsServerCore.ApplicationCommon/DnsServerCore.ApplicationCommon.csproj')">
+		<TechnitiumDnsServerRoot>$(_DnsServerFork)</TechnitiumDnsServerRoot>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(TechnitiumDnsServerRoot)' == '' AND Exists('$(_DnsServerAlt)/DnsServerCore.ApplicationCommon/DnsServerCore.ApplicationCommon.csproj')">
+		<TechnitiumDnsServerRoot>$(_DnsServerAlt)</TechnitiumDnsServerRoot>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(TechnitiumDnsServerRoot)' == ''">
+		<TechnitiumDnsServerRoot>$(_DnsServerDnsServer)</TechnitiumDnsServerRoot>
+	</PropertyGroup>
+</Project>

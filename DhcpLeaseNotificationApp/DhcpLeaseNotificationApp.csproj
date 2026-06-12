@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<Version>1.0</Version>
+		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+		<Company>Technitium</Company>
+		<Product>Technitium DNS Server</Product>
+		<Authors>Lenny Shirley</Authors>
+		<AssemblyName>DhcpLeaseNotificationApp</AssemblyName>
+		<RootNamespace>DhcpLeaseNotification</RootNamespace>
+		<PackageProjectUrl>https://technitium.com/dns/</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/TechnitiumSoftware/DnsServer</RepositoryUrl>
+		<Description>Notifies when a new dynamic DHCP lease has been created. Supports multiple notification platforms (currently SMTP) with per-scope configuration.</Description>
+		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+		<OutputType>Library</OutputType>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="Exists('$(TechnitiumLibraryRoot)/bin/TechnitiumLibrary.Net.Mail.dll')">
+		<DefineConstants>$(DefineConstants);SMTP_SUPPORT</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="$(TechnitiumDnsServerRoot)/DnsServerCore.ApplicationCommon/DnsServerCore.ApplicationCommon.csproj">
+			<Private>false</Private>
+		</ProjectReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="TechnitiumLibrary">
+			<HintPath>$(TechnitiumLibraryRoot)/bin/TechnitiumLibrary.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="TechnitiumLibrary.Net">
+			<HintPath>$(TechnitiumLibraryRoot)/bin/TechnitiumLibrary.Net.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="TechnitiumLibrary.Net.Mail" Condition="Exists('$(TechnitiumLibraryRoot)/bin/TechnitiumLibrary.Net.Mail.dll')">
+			<HintPath>$(TechnitiumLibraryRoot)/bin/TechnitiumLibrary.Net.Mail.dll</HintPath>
+			<Private>true</Private>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="dnsApp.config">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+</Project>
