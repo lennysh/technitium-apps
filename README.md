@@ -1,4 +1,4 @@
-# Lenny Shirley's Technitium DNS Apps
+# LennySh - Technitium DNS Apps
 
 **Repository:** [github.com/lennysh/technitium-apps](https://github.com/lennysh/technitium-apps)
 
